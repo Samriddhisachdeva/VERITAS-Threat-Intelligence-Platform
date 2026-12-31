@@ -48,7 +48,7 @@ def issue(con, user_id, response):
     con.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(token),user_id,int(time.time())+TTL))
     response.set_cookie(COOKIE,token,max_age=TTL,httponly=True,
                         secure=os.getenv("VERITAS_SECURE_COOKIE","false").lower()=="true",
-                        samesite="strict",path="/")
+                        samesite=os.getenv("VERITAS_COOKIE_SAMESITE", "strict"),path="/")
 
 def current(request: Request):
     token=request.cookies.get(COOKIE)
