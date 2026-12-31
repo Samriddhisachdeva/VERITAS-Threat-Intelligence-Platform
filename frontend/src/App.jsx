@@ -14,7 +14,7 @@ export default function App() {
   const [entry, setEntry] = useState(null)
   const latest = useRef(0)
 
-  useEffect(() => { authRequest('me').then(setUser).catch(() => setUser(null)) }, [])
+  useEffect(() => { setUser(null) }, [])
   useEffect(() => {
     setHistory(user ? loadHistory(user.id) : [])
     setReport(null); setItems([]); setOnline(null); setText(''); setFile(null); setSource(''); setView('overview')
